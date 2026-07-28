@@ -1,24 +1,3 @@
-"""
-03_quality_analysis.py
-
-Purpose
--------
-Generate individual factor scores for eligible NIFTY IT companies.
-
-Scoring Categories
-------------------
-Quality
-Value
-Growth
-Financial Strength
-
-Output
-------
-Data/Processed/nifty_it_quality_scores.csv
-
-Author: Yash Keram
-"""
-
 import pandas as pd
 
 from config import PROCESSED_DIR
@@ -27,19 +6,11 @@ print("=" * 60)
 print("NIFTY IT QUALITY ANALYSIS")
 print("=" * 60)
 
-# -------------------------------------------------
-# Load Eligible Companies
-# -------------------------------------------------
-
 input_file = PROCESSED_DIR / "nifty_it_fundamental_eligible.csv"
 
 df = pd.read_csv(input_file)
 
 print(f"\nCompanies Loaded : {len(df)}")
-
-# -------------------------------------------------
-# Helper Function
-# -------------------------------------------------
 
 def score(series, ascending=True):
     """
@@ -53,10 +24,6 @@ def score(series, ascending=True):
             pct=True
         ) * 100
     ).round(2)
-
-# -------------------------------------------------
-# Quality Scores
-# -------------------------------------------------
 
 df["roe_score"] = score(df["roe_percent"], ascending=True)
 df["roce_score"] = score(df["roce_pct"], ascending=True)
@@ -73,11 +40,6 @@ df["quality_score"] = (
     .mean(axis=1)
     .round(2)
 )
-
-# -------------------------------------------------
-# Value Scores
-# Lower valuation is better
-# -------------------------------------------------
 
 df["pe_score"] = score(df["pe_ratio"], ascending=False)
 df["pb_score"] = score(df["pb_ratio"], ascending=False)
@@ -97,10 +59,6 @@ df["value_score"] = (
     .round(2)
 )
 
-# -------------------------------------------------
-# Growth Scores
-# -------------------------------------------------
-
 df["sales_growth_score"] = score(df["revenue_cagr_10y"], ascending=True)
 df["profit_growth_score"] = score(df["profit_cagr_10y"], ascending=True)
 
@@ -114,10 +72,6 @@ df["growth_score"] = (
     .mean(axis=1)
     .round(2)
 )
-
-# -------------------------------------------------
-# Financial Strength Scores
-# -------------------------------------------------
 
 df["debt_score"] = score(df["debt_to_equity"], ascending=False)
 df["interest_score"] = score(df["interest_coverage"], ascending=True)
@@ -133,17 +87,9 @@ df["financial_strength_score"] = (
     .round(2)
 )
 
-# -------------------------------------------------
-# Save Results
-# -------------------------------------------------
-
 output_file = PROCESSED_DIR / "nifty_it_quality_scores.csv"
 
 df.to_csv(output_file, index=False)
-
-# -------------------------------------------------
-# Display Results
-# -------------------------------------------------
 
 print("\nIndividual Factor Scores")
 print("-" * 80)

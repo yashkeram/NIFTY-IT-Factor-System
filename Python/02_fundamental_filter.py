@@ -1,24 +1,3 @@
-"""
-02_fundamental_filter.py
-
-Purpose:
---------
-Apply quality-based fundamental filters to the NIFTY IT universe.
-
-Filter Criteria:
-- ROE >= 15%
-- ROCE >= 15%
-- Debt-to-Equity <= 0.50
-- PE Ratio > 0
-- PB Ratio > 0
-
-Output:
--------
-Data/Processed/nifty_it_fundamental_eligible.csv
-
-Author: Yash Keram
-"""
-
 import pandas as pd
 
 from config import FUNDAMENTALS_DIR, PROCESSED_DIR
@@ -34,20 +13,12 @@ print("=" * 60)
 print("NIFTY IT FUNDAMENTAL FILTER")
 print("=" * 60)
 
-# ============================================================
-# Load Dataset
-# ============================================================
-
 file_path = FUNDAMENTALS_DIR / FILE_NAME
 
 fundamentals = pd.read_csv(file_path)
 
 print(f"\nDataset Loaded Successfully")
 print(f"Companies Loaded : {len(fundamentals)}")
-
-# ============================================================
-# Apply Fundamental Filters
-# ============================================================
 
 print("\nApplying Quality Filters...\n")
 
@@ -61,19 +32,11 @@ eligible = fundamentals[
 
 eligible.reset_index(drop=True, inplace=True)
 
-# ============================================================
-# Save Output
-# ============================================================
-
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 output_file = PROCESSED_DIR / "nifty_it_fundamental_eligible.csv"
 
 eligible.to_csv(output_file, index=False)
-
-# ============================================================
-# Display Results
-# ============================================================
 
 print("Filter Criteria")
 print("- ROE >= 15%")
