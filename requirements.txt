@@ -1,19 +1,2 @@
-# Core Data Analysis
-pandas>=2.0.0
+pandas>=2.2.0
 numpy>=2.0.0
-
-# Financial Data
-yfinance>=0.2.65
-
-# Jupyter Notebook
-jupyter>=1.1.1
-notebook>=7.0.0
-
-# Data Visualization
-matplotlib>=3.10.0
-
-# HTTP Requests
-requests>=2.32.0
-
-# Date Handling
-python-dateutil>=2.9.0

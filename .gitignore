@@ -1,90 +1,57 @@
 # ==========================================
 # Python
 # ==========================================
+
 __pycache__/
 *.py[cod]
-*$py.class
+*.pyo
+*.pyd
 
-# ==========================================
-# Virtual Environments
-# ==========================================
+# Virtual Environment
 .venv/
 venv/
 env/
 
-# ==========================================
-# Jupyter Notebook
-# ==========================================
+# Jupyter
 .ipynb_checkpoints/
 
-# ==========================================
-# IDE Settings
-# ==========================================
+# VS Code
 .vscode/
+
+# PyCharm
 .idea/
 
-# ==========================================
-# Python Environment Files
-# ==========================================
-.python-version
-.env
-.env.*
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
 
 # ==========================================
-# Data Files
+# Generated Data
 # ==========================================
 
-# Raw datasets
-data/raw/
+Data/Processed/*.csv
 
-# Processed outputs
-data/processed/
-
-# Final research outputs
-outputs/
-
-# CSV exports
-*.csv
-
-# Excel files
-*.xlsx
-*.xls
-
-# ==========================================
-# Generated Reports (Optional)
-# Uncomment if generated automatically
-# ==========================================
-
-# reports/
-# charts/
+# Keep folder structure
+!Data/Processed/.gitkeep
 
 # ==========================================
 # Logs
 # ==========================================
+
 *.log
-
-# ==========================================
-# Build Files
-# ==========================================
-build/
-dist/
-*.egg-info/
-
-# ==========================================
-# Testing
-# ==========================================
-.pytest_cache/
-.coverage
-htmlcov/
-
-# ==========================================
-# OS Files
-# ==========================================
-.DS_Store
-Thumbs.db
 
 # ==========================================
 # Temporary Files
 # ==========================================
+
 *.tmp
 *.bak
+
+# ==========================================
+# Python Cache
+# ==========================================
+
+.pytest_cache/
+.mypy_cache/
