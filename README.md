@@ -1,181 +1,296 @@
-# 📊 NIFTY IT Factor Investing Research System
+# NIFTY IT Factor Investing Research System
 
-A factor-based stock selection and research framework built to systematically evaluate companies in the NIFTY IT index using fundamentals, growth quality, financial strength, and momentum signals.
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Research-success)
+![Version](https://img.shields.io/badge/Version-v1.0.0-orange)
 
-This project is designed as a research system, not a trading bot — prioritizing clarity, explainability, and extensibility.
-
----
-
-## 🔍 Motivation
-
-Most retail stock screeners:
-- Apply rigid filters without context
-- Ignore factor interactions
-- Are opaque and non-reproducible
-
-This project was built to answer a deeper question:
-
-Can we construct a transparent, research-grade framework to evaluate stocks using factor logic — the same way institutional investors think?
-
-Instead of chasing short-term predictions, this system focuses on business quality, consistency, and long-term strength.
+A Python-based quantitative research system that evaluates companies in the NIFTY IT Index using a multi-factor investment framework. The project combines valuation, profitability, growth quality, financial strength, cash flow, ownership trends, and momentum indicators to build a transparent and explainable stock research pipeline.
 
 ---
 
-## 🧠 Core Philosophy
+# Project Overview
 
-- Factor investing over stock picking
-- Iterative research, not one-off screens
-- Modular design (easy to extend)
-- Explainable metrics over black boxes
+Traditional stock screening often relies on simple filters or isolated financial ratios.
 
----
+This project takes a systematic approach by combining multiple investment factors into a structured research framework inspired by institutional investment methodologies.
 
-## 🏗️ Project Structure
+Rather than predicting stock prices, the objective is to identify fundamentally strong companies through a repeatable and transparent evaluation process.
 
-NIFTY-IT-Factor-System/
-
-data/  
-├── raw/  
-│   ├── fundamentals/  
-│   ├── quarterly/  
-│   ├── annual/  
-│   ├── cashflow/  
-│   └── shareholding/  
-
-data/processed/  
-
-notebooks/  
-├── 01_data_validation.ipynb  
-├── 02_fundamental_factors.ipynb  
-├── 03_factor_scoring.ipynb  
-└── 04_price_momentum.ipynb  
-
-outputs/  
-└── final_universe.csv  
-
-README.md  
-requirements.txt  
+Current Version: **Phase 1 – Research Framework**
 
 ---
 
-## 📈 Factors Used
+# Features
 
-### 1. Fundamental Valuation
-- PE Ratio
-- PB Ratio
-- PS Ratio
+✔ Multi-factor stock evaluation
 
-### 2. Profitability & Efficiency
-- ROCE %
-- ROE %
-- Operating Margin (OPM %)
+✔ Fundamental quality analysis
+
+✔ Financial strength assessment
+
+✔ Growth consistency screening
+
+✔ Quarterly trend analysis
+
+✔ Cash flow evaluation
+
+✔ Shareholding pattern analysis
+
+✔ Composite factor scoring
+
+✔ Modular and extensible architecture
+
+---
+
+# Investment Factors
+
+### Valuation
+- Price-to-Earnings (P/E)
+- Price-to-Book (P/B)
+- Price-to-Sales (P/S)
+
+### Profitability
+- Return on Equity (ROE)
+- Return on Capital Employed (ROCE)
+- Operating Profit Margin
 - Net Profit Margin
 
-### 3. Financial Strength
+### Growth
+- 10-Year Sales Growth
+- 10-Year Profit Growth
+
+### Financial Strength
 - Interest Coverage Ratio
-- Debt-related indicators (where applicable)
+- Debt Indicators
 
-### 4. Growth Quality
-- Compounded Sales Growth
-- Compounded Profit Growth  
-  (10-year horizon, pre-computed for simplicity)
+### Quarterly Performance
+- Revenue Growth
+- Earnings Growth
+- EPS Trend
+- Margin Expansion
 
-### 5. Quarterly Performance (Trend Focused)
-- Increasing Revenue (QoQ / YoY)
-- OPM > 20%
-- Rising Net Profit
-- Rising EPS
+### Cash Flow
+- Operating Cash Flow Growth
 
-### 6. Cash Flow Health
-- Consistently increasing operating cash flow (yearly)
-
-### 7. Shareholding Pattern
-- Increasing promoter / institutional holding (quarterly)
+### Ownership
+- Promoter Holding
+- Institutional Holding
 
 ---
 
-## 🧮 Methodology Overview
+# Research Methodology
 
-1. Data Ingestion  
-   - Structured CSVs (manual extraction for v1)  
-   - Each dataset validated before use  
+The framework follows a structured research pipeline.
 
-2. Standardization  
-   - Column normalization  
-   - Consistent symbol mapping  
+```
+Financial Data
 
-3. Factor Scoring  
-   - Individual factor normalization (z-score style)  
-   - Composite factor score per company  
+↓
 
-4. Filtering  
-   - Quality thresholds  
-   - Growth consistency checks  
+Data Validation
 
-5. Final Investable Universe  
-   - Stocks passing all fundamental and quality filters  
-   - Output saved for further research  
+↓
 
----
+Data Standardization
 
-## ⚠️ Important Note
+↓
 
-This project does not attempt to predict stock prices.
+Factor Calculation
 
-It is a decision-support system designed to:
-- Narrow the universe
-- Improve research quality
-- Encourage disciplined thinking
+↓
 
----
+Quality Screening
 
-## 🚧 Current Limitations (Intentional)
+↓
 
-- Manual CSV ingestion (v1)
-- No automated API pipelines yet
-- No backtesting engine (planned)
+Composite Scoring
 
-These choices were made to prioritize correctness and learning over complexity.
+↓
+
+Final Investment Universe
+```
 
 ---
 
-## 🚀 Future Roadmap
+# Project Structure
 
-Planned upgrades:
-- API-based data ingestion (NSE / Screener / financial APIs)
-- Time-series factor stability analysis
-- Backtesting and risk-adjusted performance
-- Sector comparison and ranking engine
-- End-to-end automation
+```
+NIFTY-IT-Factor-System/
+
+├── data/
+│   ├── raw/
+│   │   ├── fundamentals/
+│   │   ├── quarterly/
+│   │   ├── annual/
+│   │   ├── cashflow/
+│   │   └── shareholding/
+│   │
+│   └── processed/
+│
+├── notebooks/
+│   ├── 01_data_validation.ipynb
+│   ├── 02_fundamental_factors.ipynb
+│   ├── 03_factor_scoring.ipynb
+│   └── 04_price_momentum.ipynb
+│
+├── outputs/
+│   └── final_universe.csv
+│
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
 
 ---
 
-## 🎓 Why This Project Matters
+# Workflow
+
+Data Collection
+
+↓
+
+Data Validation
+
+↓
+
+Factor Analysis
+
+↓
+
+Quality Screening
+
+↓
+
+Factor Scoring
+
+↓
+
+Final Investable Universe
+
+---
+
+# Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/yashkeram/NIFTY-IT-Factor-System.git
+```
+
+Move into the project
+
+```bash
+cd NIFTY-IT-Factor-System
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Usage
+
+Open the notebooks sequentially.
+
+```
+01_data_validation.ipynb
+
+↓
+
+02_fundamental_factors.ipynb
+
+↓
+
+03_factor_scoring.ipynb
+
+↓
+
+04_price_momentum.ipynb
+```
+
+Each notebook represents one stage of the research workflow.
+
+---
+
+# Sample Outputs
+
+- Factor score tables
+- Financial quality rankings
+- Investment universe
+- Composite scoring model
+- Processed datasets
+
+---
+
+# Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Jupyter Notebook
+- Yahoo Finance (yfinance)
+- CSV Processing
+- Git
+- GitHub
+
+---
+
+# Future Roadmap
+
+## Phase 2
+
+- Automated Financial Data Pipeline
+- NSE/API Integration
+- Advanced Factor Weighting
+- Dynamic Composite Scores
+- Time-Series Factor Analysis
+
+## Phase 3
+
+- Backtesting Engine
+- Portfolio Construction
+- Risk Analytics
+- Interactive Dashboard
+- Automated Monthly Reports
+
+---
+
+# Why This Project?
 
 This project demonstrates:
-- Independent research ability
-- Systems thinking
-- Financial literacy combined with technical execution
-- Willingness to iterate after failure
-- Long-term curiosity over short-term gains
+
+- Quantitative investment research
+- Financial statement analysis
+- Data processing pipelines
+- Modular software design
+- Explainable investment methodology
+- Systematic decision-making
 
 ---
 
-## 📌 Disclaimer
+# Disclaimer
 
-This project is for educational and research purposes only.  
-It does not constitute investment advice.
-
----
-
-## 👤 Author
-
-Yash Keram  
-Independent Researcher | Finance & Data Systems  
-GitHub: https://github.com/yashkeram
+This project is developed for educational and research purposes only. It should not be considered financial advice or investment recommendations.
 
 ---
 
-Final Note  
-This is v1.0 — a foundation.  
-The real strength of this project is how far it can grow.
+# Author
+
+**Yash Keram**
+
+Finance • Data Analytics • Quantitative Research
+
+GitHub:
+https://github.com/yashkeram
+
+---
+
+## Version
+
+**v1.0.0**
+
+*"Building systematic investment research one factor at a time."*
